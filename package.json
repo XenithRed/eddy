@@ -1,0 +1,55 @@
+{
+  "name": "eddyjs",
+  "version": "0.1.0",
+  "description": "EddyJS — a modern, type-safe, high-performance HTTP framework for Node.js. Designed to surpass Express in clarity, performance, and developer experience.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./plugins/*": {
+      "types": "./dist/plugins/*.d.ts",
+      "import": "./dist/plugins/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch examples/server.ts",
+    "start": "tsx examples/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/**/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "eddyjs",
+    "http",
+    "framework",
+    "router",
+    "typescript",
+    "fast",
+    "type-safe",
+    "middleware",
+    "web",
+    "api",
+    "express-alternative"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.39",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
